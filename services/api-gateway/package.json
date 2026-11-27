@@ -1,0 +1,36 @@
+{
+    "name": "BienStudios_API-Gateway",
+    "version": "26.00.0000_ALPHA",
+    "description": "API for client requests.",
+    "main": "dist/server.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "tsx watch src/server.ts",
+        "build": "rimraf dist && tsc",
+        "start": "node dist/server.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "dependencies": {
+        "amqplib": "^2.3.1",
+        "cors": "^2.8.6",
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "helmet": "^8.3.0"
+    },
+    "devDependencies": {
+        "@types/amqplib": "^0.10.8",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.6.6",
+        "rimraf": "^6.1.4",
+        "tsx": "^4.19.0",
+        "typescript": "^7.0.2",
+        "zod": "^4.6.7"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true
+    }
+}

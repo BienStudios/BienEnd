@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "checkJs": true,
+    "allowJs": true,
+    "noEmit": true,
+    "strict": true,
+    "paths": {
+      "mongodb": ["./development_tools/node_modules/mongodb"]
+    },
+    "typeRoots": ["./development_tools/node_modules/@types"],
+    "types": []
+  },
+  "include": [
+    "./docker-entrypoint-initdb.d/**/*.js",
+    "./docker-entrypoint-initdb.d/**/*.d.ts"
+  ]
+}

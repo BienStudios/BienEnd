@@ -1,244 +1,156 @@
-# ==========================================
-# Archivos de Sistema Operativo y Editores
-# ==========================================
-# macOS
+# =========================================================
+# SISTEMA OPERATIVO
+# =========================================================
+
 .DS_Store
-.AppleDouble
-.LSOverride
-._*
-
-# Windows
 Thumbs.db
-Thumbs.db:encryptable
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
+desktop.ini
 
-# Visual Studio Code (Aplica a raíz y a subdirectorios/contenedores)
-**/.vscode/*
-!**/.vscode/settings.json
-!**/.vscode/tasks.json
-!**/.vscode/launch.json
-!**/.vscode/extensions.json
-*.code-workspace
+# =========================================================
+# IDEs Y EDITORES
+# =========================================================
+
 .vscode/
-
-# JetBrains (IntelliJ, PyCharm, GoLand, CLion, WebStorm)
 .idea/
-*.iws
 *.iml
-*.ipr
-out/
 
-# Eclipse
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings/
-.springBeans
-
-# Sublime Text / Vim
 *.swp
 *.swo
 *~
-*.sublime-workspace
 
-# Visual Studio / C#
-.vs/
-Generated Files/
-Ankh.xml
+# =========================================================
+# LOGS
+# =========================================================
 
-# ==========================================
-# Entorno Java / Spring Boot / Gradle (Kotlin DSL)
-# ==========================================
-# Archivos de compilación y salida de Gradle
-.gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-# Artefactos y paquetes Java
-*.class
-*.jar
-*.war
-*.ear
-*.nar
-
-# Logs y perfiles
 *.log
-hprof-at-*.txt
-crash.bdmp
+logs/
 
-# Archivos de entorno/configuración sensibles
-application-local.properties
-application-dev.properties
-application-*.secrets.properties
+# =========================================================
+# ENVIRONMENT
+# =========================================================
 
-# ==========================================
-# Entorno Node.js / TypeScript (BFF)
-# ==========================================
-# Dependencias
-node_modules/
-jspm_packages/
+.env
 
-# Salida de compilación / Bundles
-dist/
-.next/
-.nuxt/
-*.tsbuildinfo
+*.pem
+*.key
+*.pfx
+*.p12
 
-# Logs de gestores de paquetes
+# =========================================================
+# NODE.JS
+# =========================================================
+
+**/node_modules/
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-# Caché local de tests/herramientas
-.npm
-.eslintcache
-.stylelintcache
-.node_repl_history
-.yarn/cache
-.yarn/unplugged
+.pnpm-store/
 
-# ==========================================
-# Entorno Go + Gin (Payment Gateway)
-# ==========================================
-# Binarios compilados
+.next/
+.nuxt/
+.svelte-kit/
+
+dist/
+build/
+coverage/
+
+# =========================================================
+# .NET / C#
+# =========================================================
+
+**/bin/
+**/obj/
+
+*.user
+*.suo
+*.rsuser
+
+.vs/
+
+# =========================================================
+# JAVA / SPRING BOOT
+# =========================================================
+
+**/target/
+
+.gradle/
+build/
+
+*.class
+
+# Maven Wrapper logs
+
+.mvn/wrapper/maven-wrapper.jar
+
+# =========================================================
+# GO
+# =========================================================
+
 *.exe
+*.exe~
 *.dll
 *.so
 *.dylib
-*.test
-*.out
 
-# Artefactos de cobertura y profiling
-*.cover
-*.mo
-*.pprof
+coverage.out
 
-# Archivos de vendedores (descomentar si no se rastrean explícitamente)
-# vendor/
+vendor/
 
-# ==========================================
-# Entorno Python (Image Formatter & Assistant)
-# ==========================================
-# Entornos virtuales
+bin/
+
+# =========================================================
+# PYTHON
+# =========================================================
+
+__pycache__/
+
+*.pyc
+*.pyo
+*.pyd
+
+.python-version
+
 .venv/
 venv/
-ENV/
 env/
-env.bak/
-venv.bak/
 
-# Caché de Bytecode y compilación
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Artefactos de empaquetado/distribución
-.Python
-develop-eggs/
-downloads/
-eggs/
-.eggs/
-parts/
-sdist/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Testing y Linters (pytest, mypy, coverage, ruff)
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+dist/
+build/
+*.egg-info/
+
+# =========================================================
+# TESTS AND COVERAGE
+# =========================================================
+
+coverage/
 .coverage
-.coverage.*
+
 htmlcov/
-.tox/
-.nox/
 
-# ==========================================
-# Entorno C / C++ & Make
-# ==========================================
-# Objetos y librerías compiladas
-*.o
-*.ko
-*.obj
-*.elf
-*.a
-*.lib
-*.la
-*.lo
+# =========================================================
+# TEMPS
+# =========================================================
 
-# Binarios ejecutables
-*.app
+tmp/
+temp/
 
-# Archivos generados por Autotools / Make
-.deps/
-.dirstamp
+# =========================================================
+# DOCKER
+# =========================================================
 
-# CMake - Salidas de compilación y caché
-CMakeCache.txt
-CMakeFiles/
-CMakeScripts/
-Testing/
-cmake_install.cmake
-CMakeCache.txt.tmp
-compile_commands.json
+.docker/
 
-# ==========================================
-# Entorno C# / .NET
-# ==========================================
-bin/
-obj/
+# =========================================================
+# GENERATED FILES
+# =========================================================
 
-*.user
-*.userosscache
-*.sln.docstates
-
-*.nuget.props
-*.nuget.targets
-project.lock.json
-project.fragment.lock.json
-packages/
-
-*.stackdump
-
-# ==========================================
-# Variables de Entorno y Secretos (Global)
-# ==========================================
-.env
-.env.local
-.env.*.local
-*.pem
-*.key
-*.crt
-*.p12
-*.pfx
-
-# ==========================================
-# Docker, Kubernetes & Helm
-# ==========================================
-# Archivos de estado e historia de Helm
-.helm/
-*.tgz
-
-# Certificados y secretos locales de Minikube / K3s / Kind
-.kube/
-kubeconfig
-*.kubeconfig
-
-# Salidas comprimidas de Docker local
-*.tar.gz
-*.tar
-
-# Valores locales sensibles para Docker / Helm
-docker-compose.override.yml
-values-local.yaml
-values-dev.yaml
-*.secrets.yaml
+*.bak
+*.old
+*.tmp

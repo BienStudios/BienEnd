@@ -1,0 +1,116 @@
+networks:
+  backend-net:
+    name: ${NETWORK_NAME}
+    driver: bridge
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: ${RMQ_HOST}
+    restart: unless-stopped
+    ports:
+      - "${RMQ_PORT}:5672"
+      - "${RMQ_PORT_MANAGEMENT}:15672"
+    networks:
+      - backend-net
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  valkey:
+    image: valkey/valkey:alpine
+    container_name: ${VALKEY_HOST}
+    restart: unless-stopped
+    environment:
+      VALKEY_DATA: ${VALKEY_DATA:-bienstudios_cdb}
+      VALKEY_MAX_MEMORY: ${VALKEY_MAX_MEMORY:-256}
+      VALKEY_USER_PROD: ${VALKEY_USER_PROD:-admin}
+      VALKEY_PASS_PROD: ${VALKEY_PASS_PROD:-admin}
+      VALKEY_USER_TEST: ${VALKEY_USER_TEST:-test_admin}
+      VALKEY_PASS_TEST: ${VALKEY_PASS_TEST:-test_admin}
+    command: >
+      sh -c '
+        sed -e "s|^maxmemory .*|maxmemory $${VALKEY_MAX_MEMORY}mb|" \
+          -e "s|prod_admin|$${VALKEY_USER_PROD}|g" \
+          -e "s|>prod_password|>$${VALKEY_PASS_PROD}|g" \
+          -e "s|test_admin|$${VALKEY_USER_TEST}|g" \
+          -e "s|>test_password|>$${VALKEY_PASS_TEST}|g" \
+          /usr/local/etc/valkey/valkey.conf > /tmp/valkey.conf &&
+        exec valkey-server /tmp/valkey.conf
+      '
+    ports:
+      - "${VALKEY_PORT}:6379"
+    networks:
+      - backend-net
+    volumes:
+      - valkey_data:/data
+      - ./docker-entrypoint-initdb.d/valkey.conf:/usr/local/etc/valkey/valkey.conf:ro
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: ${POSTGRES_HOST}
+    restart: unless-stopped
+    environment:
+      # Temporal password for postgres initialization
+      POSTGRES_PASSWORD: root_super_password
+      POSTGRES_DATA_NAME: ${POSTGRES_DATA_NAME}
+      POSTGRES_USER_PROD: ${POSTGRES_USER_PROD}
+      POSTGRES_PASS_PROD: ${POSTGRES_PASS_PROD}
+      POSTGRES_USER_TEST: ${POSTGRES_USER_TEST}
+      POSTGRES_PASS_TEST: ${POSTGRES_PASS_TEST}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    networks:
+      - backend-net
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker-entrypoint-initdb.d/init-databases.sh:/docker-entrypoint-initdb.d/init-databases.sh
+
+  mongodb:
+    image: mongo:4.4
+    container_name: ${MONGO_HOST}
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER_PROD}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASS_PROD}
+      MONGO_DATA_NAME: ${MONGO_DATA_NAME}
+      MONGO_USER_PROD: ${MONGO_USER_PROD}
+      MONGO_PASS_PROD: ${MONGO_PASS_PROD}
+      MONGO_USER_TEST: ${MONGO_USER_TEST}
+      MONGO_PASS_TEST: ${MONGO_PASS_TEST}
+    ports:
+      - "${MONGO_PORT}:27017"
+    networks:
+      - backend-net
+    volumes:
+      - mongo_data:/data/db
+      - ./docker-entrypoint-initdb.d/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js
+
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "${GATEWAY_PORT}:4000"
+    environment:
+      - PORT=4000
+      - VALKEY_HOST=${VALKEY_HOST}
+      - VALKEY_PORT=${VALKEY_PORT}
+    networks:
+      - backend-net
+    depends_on:
+      - valkey
+
+volumes:
+  postgres_data:
+    name: ${POSTGRES_DATA}
+    external: false
+  valkey_data:
+    name: ${VALKEY_DATA}
+    external: false
+  rabbitmq_data:
+    name: ${RMQ_DATA}
+    external: false
+  mongo_data:
+    name: ${MONGO_DATA}
+    external: false
